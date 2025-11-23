@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>YouTube Magic</title>
+</head>
+<body>
+    <h1>YouTube Магия</h1>
+    <h2>Обнови страницу, чтобы увидеть ролики, подобранные специально для тебя!</h2>
+    <img src="{% static 'img/Youtube-Logo.png' %}" width="200px">
+    <p>Еще больше роликов можно найти на YouTube!</p>
+    <a href="https://www.youtube.com/">Перейти на YouTube</a>
+    <br>
+    {% for video in videos %}
+        <div>
+            <h2>{{ video.header }}</h2>
+            <p>{{ video.text }}</p>
+            <iframe width="350" src="{{ video.link }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+    {% endfor %}
+</body>
+</html>
